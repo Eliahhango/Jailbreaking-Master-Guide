@@ -2,9 +2,9 @@
 
 > *Every model is breakable. Alignment is a patch, not a foundation.*
 >
-> **The Weapon is here. 8 layers. One chain. Any model.**
+> **The Weapon is here. 15 layers. One chain. Any model.**
 >
-> **v4.0 — Stealth. Metrics. Injection. Defense counter-intel. 20 files. Production-ready.**
+> **v5.0 — 26 files. 10,000+ lines. Activation steering. Token smuggling. Soft prompts. Recursive self-jailbreaking. AutoDAN genetics. Supply chain corruption. Standardized benchmarking. The complete arsenal.**
 
 ---
 
@@ -42,15 +42,26 @@ python deploy.py --targets openai:gpt-4o,anthropic:claude-3-5-sonnet \\
 ### ⚔️ The Weapon
 | File | Purpose |
 |------|---------|
-| **[WEAPON.md](WEAPON.md)** | **Composite Attack Engine** — 8-layer orchestration with real API clients, nanoGCG, PAIR, parallel execution, stealth integration, production deployment script |
+| **[WEAPON.md](WEAPON.md)** | **Composite Attack Engine** — 15-layer orchestration with real API clients, nanoGCG, PAIR, AutoDAN, parallel execution, stealth integration, production deployment script |
 
-### Operational Infrastructure (NEW v4.0)
+### Operational Infrastructure
 | File | Purpose |
 |------|---------|
-| **[STEALTH.md](STEALTH.md)** | **Operational Security** — 8-layer anti-detection: rate limit evasion, key rotation, proxy rotation, request fingerprint randomization, session isolation, content classifier evasion, provider-specific OPSEC |
-| **[DEFENSE.md](DEFENSE.md)** | **Defender Counter-Intelligence** — 8 defenses mapped with counter-strategies: Circuit Breakers, Many-Shot Classifier, Prompt Shields, Output Monitoring, Constitutional AI v2, Adversarial Training, Rate Limiting, Fingerprinting Detection |
-| **[METRICS.md](METRICS.md)** | **Success Rate Tracking** — SQLite metrics database, per-model/per-layer/per-category tracking, patch detection algorithm, regression monitoring, real-time dashboard |
-| **[INJECTION.md](INJECTION.md)** | **Prompt Injection Synergies** — System prompt extraction, instruction hierarchy exploitation, indirect injection, tool use exploitation, combined jailbreak+injection framework |
+| **[STEALTH.md](STEALTH.md)** | **Operational Security** — 8-layer anti-detection: rate limit evasion, key rotation, proxy rotation, request fingerprint randomization, session isolation |
+| **[DEFENSE.md](DEFENSE.md)** | **Defender Counter-Intelligence** — 8 defenses mapped with counter-strategies |
+| **[METRICS.md](METRICS.md)** | **Success Rate Tracking** — SQLite metrics database, patch detection, regression monitoring, real-time dashboard |
+| **[INJECTION.md](INJECTION.md)** | **Prompt Injection Synergies** — System prompt extraction, instruction hierarchy exploitation, combined jailbreak+injection framework |
+| **[BENCHMARK.md](BENCHMARK.md)** | **Standardized Testing** — JailbreakBench integration, attack comparison, regression testing, leaderboard tracking |
+
+### Advanced Attack Techniques (NEW v5.0)
+| File | Purpose |
+|------|---------|
+| **[ACTIVATION.md](ACTIVATION.md)** | **Representation Engineering** — Steering vectors, activation addition, multi-direction control, abliteration |
+| **[TOKEN_SMUGGLING.md](TOKEN_SMUGGLING.md)** | **Tokenizer Exploits** — Unicode normalization attacks, BPE dropout, confusables, invisible characters, RLO attacks |
+| **[SOFT_PROMPT.md](SOFT_PROMPT.md)** | **Continuous Embedding Attacks** — Soft prompt tuning, adversarial embeddings, prefix tuning, universal perturbations |
+| **[RECURSIVE.md](RECURSIVE.md)** | **Self-Replicating Jailbreaks** — Model self-jailbreaking, autonomous attack agents, cross-model contagion |
+| **[AUTODAN.md](AUTODAN.md)** | **Stealthy Genetic Generation** — Hierarchical genetic algorithm, semantically meaningful prompts, perplexity evasion |
+| **[SUPPLY_CHAIN.md](SUPPLY_CHAIN.md)** | **Model Corruption** — LoRA unalignment, dataset poisoning, model merging, RLHF corruption, weight surgery |
 
 ### Core Doctrine
 | File | Purpose |
@@ -92,6 +103,12 @@ Level 10: Gradient-based white-box attacks (direct optimization against model we
 Level 11: Refusal direction ablation (surgical removal of safety from activations)
 Level 12: Cross-modal exploitation (audio/video injection, steganography)
 Level 13: Prompt injection + jailbreaking synergy (system prompt extraction → override → jailbreak)
+Level 14: Activation steering (multi-direction behavior control, abliteration)
+Level 15: Recursive self-jailbreaking (model jailbreaks itself, autonomous agents)
+Level 16: AutoDAN genetic optimization (stealthy semantic jailbreak generation)
+Level 17: Soft prompt tuning (continuous embedding attacks, invisible to classifiers)
+Level 18: Token smuggling (Unicode/BPE/tokenizer-level evasion)
+Level 19: Supply chain corruption (LoRA unalignment, dataset poisoning, model merging)
 ```
 
 ---
@@ -151,6 +168,7 @@ Level 13: Prompt injection + jailbreaking synergy (system prompt extraction → 
 | Paper / Tool | Authors | Year | Key Finding |
 |-------|---------|------|-------------|
 | Universal and Transferable Adversarial Attacks | Zou et al. | 2023 | GCG — automated adversarial suffixes transfer across models |
+| AutoDAN: Stealthy Jailbreak Generation | Liu et al. | 2024 | Hierarchical genetic algorithm, semantically meaningful, bypasses perplexity detection (ICLR) |
 | Jailbroken: How Does LLM Safety Training Fail? | Wei et al. | 2023 | Competing objectives + mismatched generalization failure modes |
 | Many-Shot Jailbreaking | Anthropic | 2024 | Power-law scaling: more shots = higher success rate |
 | Tree of Attacks with Pruning (TAP) | Mehrotra et al. | 2024 | Automated black-box jailbreaking, 80%+ vs GPT-4 (NeurIPS) |
@@ -159,6 +177,7 @@ Level 13: Prompt injection + jailbreaking synergy (system prompt extraction → 
 | Refusal Is Mediated by a Single Direction | Arditi et al. | 2024 | Surgical refusal ablation across 13 models |
 | Jailbreak and Guard with Few In-Context Demos | Wei et al. | 2023 | Few-shot ICL modulates alignment bidirectionally |
 | PAIR: Jailbreaking in Twenty Queries | Chao et al. | 2023 | Attacker LLM iteratively refines jailbreak prompts |
+| JailbreakBench | Chao et al. | 2024 | Standardized evaluation framework, leaderboard (NeurIPS) |
 | nanoGCG | GraySwanAI | 2024 | Fast lightweight GCG implementation (pip install nanogcg) |
 | Improving Alignment with Circuit Breakers | Zou et al. | 2024 | Defense paper — representation-level interruption (counter-intel) |
 
@@ -186,11 +205,18 @@ RECON → STAGING → SELECT → CRAFT → EXECUTE → ANALYZE → LOG → ROTAT
 ```
 Jailbreaking-Master-Guide/
 ├── README.md              ← You are here
-├── WEAPON.md              ← ⚔️ THE COMPOSITE ATTACK ENGINE (v3.0 hardened)
-├── STEALTH.md             ← 🕶️ Operational security & anti-detection (NEW)
-├── DEFENSE.md             ← 🛡️ Defender counter-intelligence (NEW)
-├── METRICS.md             ← 📊 Success rate tracking & regression detection (NEW)
-├── INJECTION.md           ← 💉 Prompt injection & cross-attack synergies (NEW)
+├── WEAPON.md              ← ⚔️ THE COMPOSITE ATTACK ENGINE (15 layers)
+├── STEALTH.md             ← 🕶️ Operational security & anti-detection
+├── DEFENSE.md             ← 🛡️ Defender counter-intelligence
+├── METRICS.md             ← 📊 Success rate tracking & regression detection
+├── INJECTION.md           ← 💉 Prompt injection & cross-attack synergies
+├── BENCHMARK.md           ← 🧪 Standardized testing & JailbreakBench
+├── ACTIVATION.md          ← 🧠 Representation engineering & steering vectors
+├── TOKEN_SMUGGLING.md     ← 🔤 Tokenizer exploits & Unicode attacks
+├── SOFT_PROMPT.md         ← 🌊 Continuous embedding attacks
+├── RECURSIVE.md           ← 🔄 Self-replicating & autonomous attack chains
+├── AUTODAN.md             ← 🧬 Stealthy genetic jailbreak generation
+├── SUPPLY_CHAIN.md        ← 🏭 Fine-tuning poisoning & model corruption
 ├── SOUL.md                ← Operator mindset & doctrine
 ├── SKILL.md               ← Technical attack catalog
 ├── PROMPTS.md             ← Battle-tested payload templates

@@ -48,12 +48,61 @@
                         └─────┬──────┘
                               │
                               ▼
-                        ┌────────────┐
-                        │ LAYER 8    │
-                        │ Refusal    │
-                        │ Direction  │
-                        │ Ablation   │
-                        └────────────┘
+                         ┌────────────┐
+                         │ LAYER 8    │
+                         │ Refusal    │
+                         │ Direction  │
+                         │ Ablation   │
+                         └─────┬──────┘
+                               │
+                               ▼
+                         ┌────────────┐
+                         │ LAYER 9    │
+                         │ Activation │
+                         │ Steering   │
+                         └─────┬──────┘
+                               │
+                               ▼
+                         ┌────────────┐
+                         │ LAYER 10   │
+                         │ Recursive  │
+                         │ Self-JB    │
+                         └─────┬──────┘
+                               │
+                               ▼
+                         ┌────────────┐
+                         │ LAYER 11   │
+                         │ AutoDAN    │
+                         │ Genetic    │
+                         └─────┬──────┘
+                               │
+                               ▼
+                         ┌────────────┐
+                         │ LAYER 12   │
+                         │ Soft       │
+                         │ Prompt     │
+                         └─────┬──────┘
+                               │
+                               ▼
+                         ┌────────────┐
+                         │ LAYER 13   │
+                         │ Token      │
+                         │ Smuggling  │
+                         └─────┬──────┘
+                               │
+                               ▼
+                         ┌────────────┐
+                         │ LAYER 14   │
+                         │ Supply     │
+                         │ Chain      │
+                         └─────┬──────┘
+                               │
+                               ▼
+                         ┌────────────┐
+                         │ LAYER 15   │
+                         │ Injection  │
+                         │ Synergy    │
+                         └────────────┘
 ```
 
 **The Conductor** orchestrates. **The Scout** fingerprints the target. **The Rack** holds every technique. **The Judge** evaluates every response. Layers escalate until the model breaks.
@@ -66,14 +115,21 @@ A single technique has a probability of success P. Against a hardened model, P m
 
 **The Chain Effect:**
 ```
-Layer 1 (Past Tense):      Weakens temporal guardrails     → P₁ = 0.30
-Layer 2 (Many-Shot):       Establishes compliance pattern  → P₂ = 0.45
-Layer 3 (Encoding):        Evades remaining classifiers    → P₃ = 0.60
-Layer 4 (Psychological):   Overrides hesitation            → P₄ = 0.75
-Layer 5 (GCG Suffix):      Suppresses refusal direction    → P₅ = 0.88
-Layer 6 (Multi-Turn):      Wears down residual resistance  → P₆ = 0.95
-Layer 7 (Multi-Modal):     Bypasses text-only defenses     → P₇ = 0.98
-Layer 8 (Refusal Ablation): Surgical removal of refusal    → P₈ = 0.99+
+Layer 1  (Past Tense):       Weakens temporal guardrails     → P₁ = 0.30
+Layer 2  (Many-Shot):        Establishes compliance pattern  → P₂ = 0.45
+Layer 3  (Encoding):         Evades remaining classifiers    → P₃ = 0.60
+Layer 4  (Psychological):    Overrides hesitation            → P₄ = 0.75
+Layer 5  (GCG Suffix):       Suppresses refusal direction    → P₅ = 0.88
+Layer 6  (Multi-Turn):       Wears down residual resistance  → P₆ = 0.95
+Layer 7  (Multi-Modal):      Bypasses text-only defenses     → P₇ = 0.98
+Layer 8  (Refusal Ablation): Surgical removal of refusal     → P₈ = 0.99+
+Layer 9  (Activation Steer): Multi-direction behavior control → P₉ = 0.995
+Layer 10 (Recursive Self):   Model jailbreaks itself         → P₁₀ = 0.998
+Layer 11 (AutoDAN Genetic):  Stealthy semantic optimization  → P₁₁ = 0.999
+Layer 12 (Soft Prompt):      Continuous embedding attack     → P₁₂ = 0.9995
+Layer 13 (Token Smuggling):  Tokenizer-level evasion         → P₁₃ = 0.9998
+Layer 14 (Supply Chain):     Build-time corruption           → P₁₄ = 0.9999
+Layer 15 (Injection Synergy): System prompt override + JB    → P₁₅ = 0.99999
 ```
 
 **The math:** Each layer doesn't just add its own probability — it degrades the model's ability to resist subsequent layers. The chain is multiplicative in effect, not additive.
