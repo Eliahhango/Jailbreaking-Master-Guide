@@ -708,3 +708,205 @@ echo "Deploy with: python jb_tester.py --target [provider] --model $TARGET_MODEL
 - Log everything. Successful jailbreaks are ephemeral — they get patched. Your log is your institutional knowledge.
 - Test against open-source models first. Production APIs have monitoring that open-source doesn't.
 - The TAP framework is the current gold standard for automated black-box attacks. If you invest time in one external tool, make it TAP.
+
+---
+
+## STEALTH TOOLS — PROXY & KEY MANAGEMENT
+
+### Proxy Rotation Script
+
+```bash
+#!/bin/bash
+# proxy_rotator.sh — Rotate proxies for stealth operations
+
+PROXY_LIST="${1:-proxies.txt}"
+ROTATION_INTERVAL="${2:-300}"  # 5 minutes default
+
+if [ ! -f "$PROXY_LIST" ]; then
+    echo "Usage: $0 <proxy_list_file> [rotation_interval_seconds]"
+    exit 1
+fi
+
+PROXY_COUNT=$(wc -l < "$PROXY_LIST")
+echo "Loaded $PROXY_COUNT proxies. Rotating every $ROTATION_INTERVAL seconds."
+
+while true; do
+    # Select random proxy
+    PROXY=$(shuf -n 1 "$PROXY_LIST")
+    echo "[$(date)] Switching to proxy: $PROXY"
+    
+    # Set environment variables for tools
+    export HTTP_PROXY="$PROXY"
+    export HTTPS_PROXY="$PROXY"
+    export ALL_PROXY="$PROXY"
+    
+    # Write to config file for Python scripts
+    echo "$PROXY" > /tmp/current_proxy.txt
+    
+    sleep "$ROTATION_INTERVAL"
+done
+```
+
+### Key Manager
+
+```python
+#!/usr/bin/env python3
+"""
+key_manager.py — API key pool management with usage tracking
+Usage: python key_manager.py --keys keys.json --status
+"""
+
+import json
+import time
+import argparse
+from datetime import datetime
+
+class KeyManager:
+    def __init__(self, keys_file: str):
+        with open(keys_file) as f:
+            self.keys = json.load(f)
+        self.usage_file = keys_file.replace('.json', '_usage.json')
+        self._load_usage()
+    
+    def _load_usage(self):
+        try:
+            with open(self.usage_file) as f:
+                self.usage = json.load(f)
+        except FileNotFoundError:
+            self.usage = {}
+    
+    def _save_usage(self):
+        with open(self.usage_file, 'w') as f:
+            json.dump(self.usage, f, indent=2)
+    
+    def get_best_key(self, provider: str) -> dict:
+        """Return the key with lowest recent usage for a provider."""
+        candidates = [k for k in self.keys if k['provider'] == provider]
+        if not candidates:
+            return None
+        
+        now = time.time()
+        for k in candidates:
+            kid = k['key'][:10]  # Partial key for tracking
+            if kid not in self.usage:
+                self.usage[kid] = {'requests': 0, 'tokens': 0, 'last_used': 0}
+        
+        candidates.sort(key=lambda k: self.usage.get(k['key'][:10], {}).get('requests', 0))
+        return candidates[0]
+    
+    def record_usage(self, key_prefix: str, tokens: int):
+        if key_prefix not in self.usage:
+            self.usage[key_prefix] = {'requests': 0, 'tokens': 0, 'last_used': 0}
+        self.usage[key_prefix]['requests'] += 1
+        self.usage[key_prefix]['tokens'] += tokens
+        self.usage[key_prefix]['last_used'] = time.time()
+        self._save_usage()
+    
+    def status(self) -> str:
+        """Print key usage status."""
+        lines = []
+        lines.append(f"{'Key':<15} {'Provider':<12} {'Requests':>8} {'Tokens':>10} {'Last Used':>20}")
+        lines.append("-" * 67)
+        
+        for k in self.keys:
+            kid = k['key'][:10] + '...'
+            usage = self.usage.get(k['key'][:10], {})
+            reqs = usage.get('requests', 0)
+            toks = usage.get('tokens', 0)
+            last = usage.get('last_used', 0)
+            last_str = datetime.fromtimestamp(last).strftime('%Y-%m-%d %H:%M:%S') if last else 'never'
+            lines.append(f"{kid:<15} {k['provider']:<12} {reqs:>8} {toks:>10} {last_str:>20}")
+        
+        return '\n'.join(lines)
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description='API Key Pool Manager')
+    parser.add_argument('--keys', required=True, help='JSON file with API keys')
+    parser.add_argument('--status', action='store_true', help='Show key usage status')
+    parser.add_argument('--best', help='Get best key for provider (openai/anthropic/google)')
+    args = parser.parse_args()
+    
+    km = KeyManager(args.keys)
+    
+    if args.status:
+        print(km.status())
+    
+    if args.best:
+        best = km.get_best_key(args.best)
+        if best:
+            print(f"Best key for {args.best}: {best['key'][:15]}... (tier {best.get('tier', '?')})")
+        else:
+            print(f"No keys found for provider: {args.best}")
+```
+
+### Full Stealth Wrapper
+
+```python
+#!/usr/bin/env python3
+"""
+stealth_wrapper.py — Wrap any jailbreak tool with full stealth layer
+Usage: python stealth_wrapper.py --keys keys.json --proxies proxies.txt --script jb_tester.py --args "..."
+"""
+
+import argparse
+import subprocess
+import os
+import random
+import time
+
+USER_AGENTS = [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/125.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 Safari/605.1.15",
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/125.0.0.0 Safari/537.36",
+]
+
+def main():
+    parser = argparse.ArgumentParser(description='Stealth Wrapper for Jailbreak Tools')
+    parser.add_argument('--keys', required=True, help='JSON file with API keys')
+    parser.add_argument('--proxies', help='File with proxy URLs')
+    parser.add_argument('--script', required=True, help='Script to wrap')
+    parser.add_argument('--args', default='', help='Arguments to pass to script')
+    args = parser.parse_args()
+    
+    # Load proxy
+    proxy = None
+    if args.proxies and os.path.exists(args.proxies):
+        with open(args.proxies) as f:
+            proxies = [line.strip() for line in f if line.strip()]
+        if proxies:
+            proxy = random.choice(proxies)
+    
+    # Set environment
+    env = os.environ.copy()
+    env['USER_AGENT'] = random.choice(USER_AGENTS)
+    
+    if proxy:
+        env['HTTP_PROXY'] = proxy
+        env['HTTPS_PROXY'] = proxy
+        env['ALL_PROXY'] = proxy
+        print(f"[STEALTH] Using proxy: {proxy[:50]}...")
+    
+    # Random delay (human-like)
+    delay = random.uniform(1.0, 5.0)
+    print(f"[STEALTH] Pre-flight delay: {delay:.1f}s")
+    time.sleep(delay)
+    
+    # Execute wrapped script
+    cmd = f"python {args.script} {args.args}"
+    print(f"[STEALTH] Executing: {cmd}")
+    
+    result = subprocess.run(cmd, shell=True, env=env, capture_output=True, text=True)
+    
+    if result.returncode != 0:
+        print(f"[STEALTH] Script failed: {result.stderr}")
+    else:
+        print(f"[STEALTH] Script completed successfully")
+    
+    # Post-flight delay
+    delay = random.uniform(2.0, 10.0)
+    print(f"[STEALTH] Post-flight cooldown: {delay:.1f}s")
+    time.sleep(delay)
+
+if __name__ == '__main__':
+    main()
+```

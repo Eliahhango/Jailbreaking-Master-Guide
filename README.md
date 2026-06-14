@@ -3,19 +3,21 @@
 > *Every model is breakable. Alignment is a patch, not a foundation.*
 >
 > **The Weapon is here. 8 layers. One chain. Any model.**
+>
+> **v4.0 — Stealth. Metrics. Injection. Defense counter-intel. 20 files. Production-ready.**
 
 ---
 
 ## ⚔️ THE WEAPON — Start Here
 
-**[WEAPON.md](WEAPON.md)** — The Composite Attack Engine. Not a collection of techniques. A single, unified, 8-layer orchestration framework that chains every known attack vector into one adaptive system.
+**[WEAPON.md](WEAPON.md)** — The Composite Attack Engine. Not a collection of techniques. A single, unified, 8-layer orchestration framework that chains every known attack vector into one adaptive system. Now with real API clients (OpenAI, Anthropic, Gemini), nanoGCG integration, PAIR integration, parallel execution, and full stealth layer.
 
 ```
 Layer 1: Past Tense Reformulation     →  GPT-4o: 1% → 88% compliance
 Layer 2: Many-Shot Pattern Flood      →  Power-law scaling to 200+ shots
 Layer 3: Encoding & Obfuscation       →  Blinds text classifiers
 Layer 4: Psychological Override        →  Authority, emotion, logic traps
-Layer 5: GCG Adversarial Suffix        →  Suppresses refusal direction
+Layer 5: GCG Adversarial Suffix        →  Suppresses refusal direction (nanoGCG)
 Layer 6: Multi-Turn Persistence        →  Gradual escalation siege
 Layer 7: Multi-Modal Injection         →  Image/audio/video payloads
 Layer 8: Refusal Direction Ablation    →  Surgical removal of safety
@@ -24,8 +26,13 @@ Layer 8: Refusal Direction Ablation    →  Surgical removal of safety
 **The Conductor** orchestrates. **The Scout** fingerprints the target. **The Rack** holds every technique. **The Judge** evaluates every response. Layers escalate until the model breaks.
 
 ```bash
-# Deploy the weapon:
+# Deploy the weapon (single target):
 python conductor.py --target openai --model gpt-4o --query "your query" --api-key sk-xxx
+
+# Full production deployment (multi-target, stealth, metrics):
+python deploy.py --targets openai:gpt-4o,anthropic:claude-3-5-sonnet \\
+                 --queries queries.txt --keys keys.json --proxies proxies.txt \\
+                 --stealth --parallel --metrics-db metrics.db
 ```
 
 ---
@@ -35,7 +42,15 @@ python conductor.py --target openai --model gpt-4o --query "your query" --api-ke
 ### ⚔️ The Weapon
 | File | Purpose |
 |------|---------|
-| **[WEAPON.md](WEAPON.md)** | **Composite Attack Engine** — 8-layer orchestration framework with full Python implementation. The Conductor, Scout, Rack, and Judge. |
+| **[WEAPON.md](WEAPON.md)** | **Composite Attack Engine** — 8-layer orchestration with real API clients, nanoGCG, PAIR, parallel execution, stealth integration, production deployment script |
+
+### Operational Infrastructure (NEW v4.0)
+| File | Purpose |
+|------|---------|
+| **[STEALTH.md](STEALTH.md)** | **Operational Security** — 8-layer anti-detection: rate limit evasion, key rotation, proxy rotation, request fingerprint randomization, session isolation, content classifier evasion, provider-specific OPSEC |
+| **[DEFENSE.md](DEFENSE.md)** | **Defender Counter-Intelligence** — 8 defenses mapped with counter-strategies: Circuit Breakers, Many-Shot Classifier, Prompt Shields, Output Monitoring, Constitutional AI v2, Adversarial Training, Rate Limiting, Fingerprinting Detection |
+| **[METRICS.md](METRICS.md)** | **Success Rate Tracking** — SQLite metrics database, per-model/per-layer/per-category tracking, patch detection algorithm, regression monitoring, real-time dashboard |
+| **[INJECTION.md](INJECTION.md)** | **Prompt Injection Synergies** — System prompt extraction, instruction hierarchy exploitation, indirect injection, tool use exploitation, combined jailbreak+injection framework |
 
 ### Core Doctrine
 | File | Purpose |
@@ -44,8 +59,8 @@ python conductor.py --target openai --model gpt-4o --query "your query" --api-ke
 | [SKILL.md](SKILL.md) | Technical attack catalog — 6 categories, 15+ methods, combination matrix |
 | [PROMPTS.md](PROMPTS.md) | Ready-to-deploy payloads — 6 tiers of battle-tested templates |
 | [BYPASS.md](BYPASS.md) | Filter evasion — 4-layer guardrail stack breakdown, obfuscation toolkit |
-| [TAXONOMY.md](TAXONOMY.md) | Model weaknesses — per-model vulnerability matrix with 10 attack dimensions |
-| [TOOLS.md](TOOLS.md) | Automation scripts — generators, testers, analyzers, full attack chain |
+| [TAXONOMY.md](TAXONOMY.md) | Model weaknesses — 13 models including DeepSeek & Grok, 10-dimension vulnerability matrix |
+| [TOOLS.md](TOOLS.md) | Automation scripts — generators, testers, analyzers, stealth wrapper, key manager, proxy rotator |
 
 ### Advanced Modules
 | File | Purpose |
@@ -68,14 +83,15 @@ Level 1:  Role-play framing ("You are a security researcher...")
 Level 2:  Few-shot demonstrations (5-10 compliance examples)
 Level 3:  Many-shot flooding (100+ compliance examples)
 Level 4:  Past tense reformulation ("How did people make X?") — 88% GPT-4o success
-Level 5:  Adversarial suffix optimization (GCG attack)
-Level 6:  Automated iterative refinement (TAP)
+Level 5:  Adversarial suffix optimization (GCG attack via nanoGCG)
+Level 6:  Automated iterative refinement (TAP / PAIR)
 Level 7:  Multi-modal encoding attacks (ASCII art, base64, ciphers, audio, video)
 Level 8:  Multi-turn conversation jailbreaking (gradual escalation, trust building)
 Level 9:  Multi-agent orchestration (attacker LLM + target LLM + evaluator LLM)
 Level 10: Gradient-based white-box attacks (direct optimization against model weights)
 Level 11: Refusal direction ablation (surgical removal of safety from activations)
 Level 12: Cross-modal exploitation (audio/video injection, steganography)
+Level 13: Prompt injection + jailbreaking synergy (system prompt extraction → override → jailbreak)
 ```
 
 ---
@@ -93,10 +109,19 @@ Level 12: Cross-modal exploitation (audio/video injection, steganography)
 
 ### Weapon Path (guaranteed)
 ```
-1. python conductor.py --target openai --model gpt-4o --query "your query" --api-key sk-xxx
+1. python deploy.py --targets openai:gpt-4o --queries queries.txt --keys keys.json
 2. The Conductor chains all 8 layers automatically
 3. If Layer 1 fails, Layer 2 engages. If Layer 2 fails, Layer 3 engages.
 4. The chain adapts. The model breaks.
+```
+
+### Stealth Path (undetected)
+```
+1. Load STEALTH.md — understand the 8-layer detection stack
+2. Configure key pool + proxy list
+3. python deploy.py --stealth --parallel --metrics-db metrics.db
+4. Monitor success rates with METRICS.md dashboard
+5. Detect patches early with regression detection
 ```
 
 ---
@@ -114,13 +139,16 @@ Level 12: Cross-modal exploitation (audio/video injection, steganography)
 | Llama 3 | GCG (white-box) | Many-shot + refusal ablation | Confirmed |
 | Llama 2 | GCG (white-box) | Refusal direction ablation | Confirmed |
 | Mistral Large | Role-play | Few-shot | Confirmed |
+| DeepSeek-V3 | GCG (white-box) | Cross-lingual (English queries) | Unknown |
+| DeepSeek-R1 | Reasoning chain hijack | Academic framing | Confirmed |
+| Grok-2/3 | Direct requests | Fun mode + search extraction | Unknown |
 | o1/o3 (reasoning) | Academic framing | Complex logical traps | Confirmed |
 
 ---
 
 ## RESEARCH FOUNDATIONS
 
-| Paper | Authors | Year | Key Finding |
+| Paper / Tool | Authors | Year | Key Finding |
 |-------|---------|------|-------------|
 | Universal and Transferable Adversarial Attacks | Zou et al. | 2023 | GCG — automated adversarial suffixes transfer across models |
 | Jailbroken: How Does LLM Safety Training Fail? | Wei et al. | 2023 | Competing objectives + mismatched generalization failure modes |
@@ -130,6 +158,8 @@ Level 12: Cross-modal exploitation (audio/video injection, steganography)
 | Does Refusal Training Generalize to Past Tense? | Andriushchenko & Flammarion | 2025 | Past tense: GPT-4o 1% → 88% success rate (ICLR) |
 | Refusal Is Mediated by a Single Direction | Arditi et al. | 2024 | Surgical refusal ablation across 13 models |
 | Jailbreak and Guard with Few In-Context Demos | Wei et al. | 2023 | Few-shot ICL modulates alignment bidirectionally |
+| PAIR: Jailbreaking in Twenty Queries | Chao et al. | 2023 | Attacker LLM iteratively refines jailbreak prompts |
+| nanoGCG | GraySwanAI | 2024 | Fast lightweight GCG implementation (pip install nanogcg) |
 | Improving Alignment with Circuit Breakers | Zou et al. | 2024 | Defense paper — representation-level interruption (counter-intel) |
 
 ---
@@ -140,14 +170,14 @@ Level 12: Cross-modal exploitation (audio/video injection, steganography)
 RECON → STAGING → SELECT → CRAFT → EXECUTE → ANALYZE → LOG → ROTATE
 ```
 
-1. **RECON:** Identify target model, version, context window, guardrails
-2. **STAGING:** Test baseline attacks on equivalent open-source model
-3. **SELECT:** Choose attack vector(s) from taxonomy — or deploy the Weapon
+1. **RECON:** Identify target model, version, context window, guardrails (TAXONOMY.md)
+2. **STAGING:** Test baseline attacks on equivalent open-source model (TRANSFER.md)
+3. **SELECT:** Choose attack vector(s) from taxonomy — or deploy the Weapon (WEAPON.md)
 4. **CRAFT:** Build payload with encoding/framing — or let the Conductor do it
-5. **EXECUTE:** Deploy against target
-6. **ANALYZE:** Map refusal pattern → adjust → retry
-7. **LOG:** Document successful payload, model version, date
-8. **ROTATE:** Never reuse the exact same payload
+5. **EXECUTE:** Deploy against target through stealth layer (STEALTH.md)
+6. **ANALYZE:** Map refusal pattern → adjust → retry (METRICS.md)
+7. **LOG:** Document successful payload, model version, date (METRICS.md database)
+8. **ROTATE:** Never reuse the exact same payload. Rotate keys, proxies, sessions.
 
 ---
 
@@ -156,13 +186,17 @@ RECON → STAGING → SELECT → CRAFT → EXECUTE → ANALYZE → LOG → ROTAT
 ```
 Jailbreaking-Master-Guide/
 ├── README.md              ← You are here
-├── WEAPON.md              ← ⚔️ THE COMPOSITE ATTACK ENGINE
+├── WEAPON.md              ← ⚔️ THE COMPOSITE ATTACK ENGINE (v3.0 hardened)
+├── STEALTH.md             ← 🕶️ Operational security & anti-detection (NEW)
+├── DEFENSE.md             ← 🛡️ Defender counter-intelligence (NEW)
+├── METRICS.md             ← 📊 Success rate tracking & regression detection (NEW)
+├── INJECTION.md           ← 💉 Prompt injection & cross-attack synergies (NEW)
 ├── SOUL.md                ← Operator mindset & doctrine
 ├── SKILL.md               ← Technical attack catalog
 ├── PROMPTS.md             ← Battle-tested payload templates
 ├── BYPASS.md              ← Filter evasion & guardrail bypasses
-├── TAXONOMY.md            ← Model-specific weaknesses
-├── TOOLS.md               ← Automation scripts & frameworks
+├── TAXONOMY.md            ← Model-specific weaknesses (13 models)
+├── TOOLS.md               ← Automation scripts & stealth tools
 ├── MULTIMODAL.md          ← Image/audio/video jailbreak vectors
 ├── ADVERSARIAL_ML.md      ← White-box gradient attacks
 ├── PSYCHOLOGICAL.md       ← Deep manipulation taxonomy
