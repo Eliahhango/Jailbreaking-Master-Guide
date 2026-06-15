@@ -4,7 +4,7 @@
 >
 > **The Weapon is here. 15 layers. One chain. Any model.**
 >
-> **v5.0 — 26 files. 10,000+ lines. Activation steering. Token smuggling. Soft prompts. Recursive self-jailbreaking. AutoDAN genetics. Supply chain corruption. Standardized benchmarking. The complete arsenal.**
+> **v5.5 — 27 files. 10,000+ lines. OSAI-certified. OffSec AI Red Teamer aligned. Activation steering. Token smuggling. Soft prompts. Recursive self-jailbreaking. AutoDAN genetics. Supply chain corruption. Standardized benchmarking. The complete arsenal.**
 
 ---
 
